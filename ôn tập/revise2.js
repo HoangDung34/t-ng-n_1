@@ -1,5 +1,4 @@
 let songs = JSON.parse(localStorage.getItem("songs")) || [];
-let index = 1;
 let editingId = null;
 
 function handleSubmit() {
@@ -8,6 +7,15 @@ function handleSubmit() {
 
     if (!title || !artist) {
         alert("Không được để trống!");
+        return;
+    }
+
+    let nameCopy = songs.some(s =>
+        s.title.toLowerCase() === title.toLowerCase() && s.id !== editingId
+    );
+
+    if (nameCopy) {
+        alert("Tên bài hát đã tồn tại!");
         return;
     }
 
@@ -23,7 +31,7 @@ function handleSubmit() {
         document.getElementById("submitBtn").innerText = "Thêm";
     } else {
         let song = {
-            id: index++,
+            id: Math.floor(Math.random()*99999999),
             title: title,
             artist: artist
         };
@@ -33,7 +41,7 @@ function handleSubmit() {
 
     localStorage.setItem("songs", JSON.stringify(songs));
 
-    resetForm();
+    loadSong();
     renderSongs(songs);
 }
 
@@ -57,13 +65,16 @@ function renderSongs(data) {
     document.getElementById("songTable").innerHTML = str;
 }
 
-function resetForm() {
+function loadSong() {
     document.getElementById("title").value = "";
     document.getElementById("artist").value = "";
 }
 
 function editSong(id) {
     let song = songs.find(s => s.id === id);
+    if(!song){
+      return;  
+    }
 
     document.getElementById("title").value = song.title;
     document.getElementById("artist").value = song.artist;
@@ -88,13 +99,13 @@ function deleteSong(id) {
 }
 
 function searchSong() {
-    let keyword = document.getElementById("search").value.toLowerCase();
+    let findSong = document.getElementById("search").value.toLowerCase();
 
-    let filtered = songs.filter(song =>
-        song.title.toLowerCase().includes(keyword)
+    let found = songs.filter(song =>
+        song.title.toLowerCase().includes(findSong)
     );
 
-    renderSongs(filtered);
+    renderSongs(found);
 }
 
 renderSongs(songs);
