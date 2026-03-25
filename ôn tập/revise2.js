@@ -27,7 +27,7 @@ function handleSubmit() {
 
         editingId = null;
 
-        document.getElementById("formTitle").innerText = "🎵 Thêm bài hát";
+        document.getElementById("formTitle").innerText = "Thêm bài hát";
         document.getElementById("submitBtn").innerText = "Thêm";
     } else {
         let song = {
